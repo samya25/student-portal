@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>My Grades</h2>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Course</th>
+            <th>Grade</th>
+            <th>Comments</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for enrollment in enrollments %}
+            <tr>
+                <td>{{ enrollment.course.name }}</td>
+                <td>
+                    {% if enrollment.grade %}
+                        {{ enrollment.grade.value }}
+                    {% else %}
+                        Not Graded
+                    {% endif %}
+                </td>
+                <td>
+                    {% if enrollment.grade %}
+                        {{ enrollment.grade.comments }}
+                    {% endif %}
+                </td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="3">No grades available.</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

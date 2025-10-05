@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="text-center mt-5">
+    <h1>Welcome, {{ user.username }}!</h1>
+    <p class="lead">This is your student dashboard.</p>
+
+    <div class="row justify-content-center mt-4">
+        <div class="col-md-4">
+            <div class="card mb-3">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Enrollments</h5>
+                    <p class="card-text">View all your enrolled courses.</p>
+                    <a href="{% url 'students:enrollments' %}" class="btn btn-primary">Go</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card mb-3">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Courses</h5>
+                    <p class="card-text">Browse all available courses.</p>
+                    <a href="{% url 'courses:list' %}" class="btn btn-primary">View Courses</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

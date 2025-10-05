@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>{{ profile.user.username }}'s Profile</h2>
+<ul class="list-group">
+    <li class="list-group-item"><strong>Email:</strong> {{ profile.user.email }}</li>
+    <li class="list-group-item"><strong>Enrollment Year:</strong> {{ profile.enrollment_year }}</li>
+    <li class="list-group-item"><strong>Courses:</strong>
+        <ul>
+            {% for enrollment in profile.enrollments.all %}
+                <li>{{ enrollment.course.name }}</li>
+            {% endfor %}
+        </ul>
+    </li>
+</ul>
+{% endblock %}
